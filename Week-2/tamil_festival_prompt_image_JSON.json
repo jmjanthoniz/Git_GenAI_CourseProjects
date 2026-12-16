@@ -1,0 +1,135 @@
+{
+  "template_name": "Tamil_Festivals_Visual_Prompts",
+  "description": "Reusable JSON prompts for three culturally specific Tamil festival images.",
+  "shared_style_guidance": {
+    "style": "Photorealistic documentary photography, culturally respectful, realistic people and environments, rich but natural colors",
+    "aspect_ratio": "16:9",
+    "avoid": [
+      "generic or inaccurate Indian clothing and architecture",
+      "stereotypical or fantasy-like festival imagery",
+      "distorted faces, hands, animals, or anatomy",
+      "graphic injuries, blood, or cruelty",
+      "modern objects that conflict with the specified setting",
+      "text, logos, watermarks, or captions"
+    ]
+  },
+  "images": [
+    {
+      "image_id": 1,
+      "title": "Kanum Pongal – Tamil Family Gathering",
+      "subject": "Tamil families celebrating Kanum Pongal outdoors, gathering with relatives and friends for a joyful day together, sharing a traditional meal on banana leaves and enjoying the open countryside.",
+      "setting": {
+        "place": "A scenic riverside or village outdoor gathering area near Madurai, Tamil Nadu, India",
+        "era": "Contemporary Tamil cultural festival",
+        "time_of_day": "Bright afternoon on Kanum Pongal, the day after Thai Pongal"
+      },
+      "cultural_details": {
+        "festival": "Kanum Pongal",
+        "architecture": "Rural Tamil landscape with trees, open grounds, and traditional village homes in the distance",
+        "clothing": "Families in colorful Tamil festive clothing, including cotton and silk sarees, veshti and shirts",
+        "details": "Relatives meeting, families sharing food on banana leaves, sugarcane, and a relaxed outdoor festive atmosphere"
+      },
+      "lighting": "Bright, warm natural afternoon sunlight with soft shade from trees",
+      "camera": {
+        "shot": "Wide establishing shot showing families, food, and the outdoor gathering",
+        "lens": "35mm",
+        "angle": "Eye-level documentary view"
+      },
+      "palette": [
+        "leaf green",
+        "sugarcane green",
+        "turmeric yellow",
+        "warm cream",
+        "festive maroon"
+      ],
+      "style": "Photorealistic documentary photography, warm family-centered storytelling, authentic Tamil Kanum Pongal traditions",
+      "aspect_ratio": "16:9",
+      "avoid": [
+        "generic non-Tamil festival decorations",
+        "unrelated religious symbols or rituals",
+        "modern objects that distract from the traditional outdoor gathering",
+        "stereotypical or exaggerated costumes",
+        "distorted faces, hands, or food",
+        "text, logos, or watermarks"
+      ]
+    },
+    {
+      "image_id": 2,
+      "title": "Jallikattu – Alanganallur",
+      "subject": "A culturally respectful documentary scene of Jallikattu in Alanganallur, Tamil Nadu, with a strong native bull moving through the traditional arena while trained participants and spectators watch from designated safe areas.",
+      "setting": {
+        "place": "Jallikattu arena, Alanganallur, Madurai district, Tamil Nadu, India",
+        "era": "Contemporary Tamil cultural festival",
+        "time_of_day": "Bright morning during the Pongal season"
+      },
+      "cultural_details": {
+        "festival": "Jallikattu, traditionally associated with the Tamil harvest festival season",
+        "architecture": "Rural Tamil village setting with temporary arena barriers and traditional houses in the background",
+        "clothing": "Participants in simple veshti and shirts; spectators in everyday Tamil festive clothing",
+        "details": "A healthy native Kangayam-type bull, village spectators, and a festive rural atmosphere"
+      },
+      "lighting": "Clear natural morning sunlight with realistic shadows",
+      "camera": {
+        "shot": "Wide action-documentary shot",
+        "lens": "50mm",
+        "angle": "Eye-level from outside the arena barrier"
+      },
+      "palette": [
+        "earth brown",
+        "white",
+        "deep green",
+        "maroon",
+        "sunlit gold"
+      ],
+      "style": "Photorealistic documentary photography, energetic but non-graphic, emphasizing the cultural setting and the animal's natural strength",
+      "aspect_ratio": "16:9",
+      "avoid": [
+        "blood, wounds, or graphic injury",
+        "depictions of animal cruelty",
+        "dangerous contact presented as instruction",
+        "weapons or exaggerated violence",
+        "distorted animal anatomy",
+        "text, logos, or watermarks"
+      ]
+    },
+    {
+      "image_id": 3,
+      "title": "Pongal – Tamil Harvest Celebration",
+      "subject": "A Tamil family celebrating Thai Pongal in a village courtyard, preparing a traditional clay pot of pongal rice over a wood fire as the milk rises and family members smile together.",
+      "setting": {
+        "place": "A traditional Tamil village home courtyard in Thanjavur district, Tamil Nadu, India",
+        "era": "Contemporary Tamil harvest celebration with traditional customs",
+        "time_of_day": "Morning on Thai Pongal"
+      },
+      "cultural_details": {
+        "festival": "Thai Pongal",
+        "architecture": "Traditional Tamil village house with a tiled roof and open courtyard",
+        "clothing": "Women in colorful cotton sarees and men in veshti and shirts",
+        "details": "Decorated clay Pongal pot, sugarcane, turmeric plants, kolam at the entrance, and harvested paddy"
+      },
+      "lighting": "Soft golden morning sunlight and natural firelight",
+      "camera": {
+        "shot": "Medium-wide family scene",
+        "lens": "35mm",
+        "angle": "Eye-level view focused on the Pongal pot and family"
+      },
+      "palette": [
+        "sugarcane green",
+        "turmeric yellow",
+        "terracotta",
+        "cream",
+        "festive maroon"
+      ],
+      "style": "Photorealistic documentary photography, warm family-centered storytelling, authentic Tamil harvest traditions",
+      "aspect_ratio": "16:9",
+      "avoid": [
+        "generic non-Tamil festival decorations",
+        "unrelated religious symbols",
+        "modern kitchen appliances in the traditional courtyard",
+        "plastic props",
+        "distorted hands or cooking vessels",
+        "text, logos, or watermarks"
+      ]
+    }
+  ]
+}

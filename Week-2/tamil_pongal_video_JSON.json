@@ -1,0 +1,44 @@
+{
+  "template_name": "Tamil_Pongal_Short_Video",
+  "description": "16-second Pongal festival video template based on three Tamil cultural scenes.",
+  "video": {
+    "title": "Pongal in Tamil Nadu",
+    "format": "mp4",
+    "resolution": "1280x720",
+    "aspect_ratio": "16:9",
+    "duration_seconds": 16,
+    "transitions": {
+      "type": "fade",
+      "duration_seconds": 1
+    },
+    "style": "Photorealistic documentary, culturally authentic Tamil festival imagery",
+    "scenes": [
+      {
+        "scene_id": 1,
+        "title": "Thai Pongal \u2013 Harvest Celebration",
+        "duration_seconds": 6,
+        "visual": "Tamil family preparing Pongal in a traditional village courtyard with clay pot, sugarcane, kolam, harvest decorations.",
+        "caption": "THAI PONGAL | HARVEST CELEBRATION"
+      },
+      {
+        "scene_id": 2,
+        "title": "Kanum Pongal \u2013 Family Gathering",
+        "duration_seconds": 5,
+        "visual": "Families sharing meals on banana leaves in a rural riverside setting near Madurai.",
+        "caption": "KANUM PONGAL | FAMILY GATHERINGS"
+      },
+      {
+        "scene_id": 3,
+        "title": "Jallikattu \u2013 Pongal Season Tradition",
+        "duration_seconds": 5,
+        "visual": "Traditional Jallikattu arena with native bull and spectators in Alanganallur.",
+        "caption": "JALLIKATTU | PONGAL SEASON"
+      }
+    ],
+    "audio": {
+      "music": "Traditional Tamil folk instrumental (optional)",
+      "narration": "Optional Tamil voice-over describing Pongal traditions"
+    },
+    "credits": "Visuals generated with Microsoft Copilot."
+  }
+}
