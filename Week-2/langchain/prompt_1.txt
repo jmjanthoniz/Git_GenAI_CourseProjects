@@ -1,0 +1,5 @@
+Prompt 1:
+What is Python? Explain in one sentence.
+
+Response:
+Python is a high-level, interpreted programming language known for its readability, simplicity, and versatility, making it suitable for a wide range of applications from web development to data analysis and artificial intelligence.
