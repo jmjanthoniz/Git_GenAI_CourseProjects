@@ -1,0 +1,14 @@
+============================================================================================
+FINAL EXECUTION SUMMARY
+Project: caie-week2
+============================================================================================
+Run   Prompt                                       Time        Tokens      Status
+--------------------------------------------------------------------------------------------
+1     What is Python? Explain in one sentence.     1.27s       51          Success
+2     List five benefits of Artificial Intellige   3.77s       276         Success
+3     Explain how LangChain works with examples.   11.33s       913         Success
+--------------------------------------------------------------------------------------------
+Total Tokens Used (reported runs): 1240
+Most Expensive Prompt by Tokens: Run 3
+Tokens Used by Run 3: 913
+============================================================================================
