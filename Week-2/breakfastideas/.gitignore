@@ -1,0 +1,8 @@
+# Ignore API keys
+.env
+
+# Ignore Python virtual environment
+venv/
+
+# Ignore Python cache files
+__pycache__/
