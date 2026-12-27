@@ -1,0 +1,18 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date
+STU1003,Ravi Kumar,Invalid,9123456789,Python,Yes,Madurai,2025-02-19
+STU1005,Karthik,Invalid,,Python,Yes,,2025-02-08
+STU1009,Rajesh Kk,Invalid,8877665544,Python,Yes,Coimbatore,2025-05-15
+STU1012,Meena D,Invalid,,Machine Learning,Yes,Salem,2025-02-21
+STU1014,Lakshmi,Invalid,8811223344,Data Science,Yes,Chennai,2025-03-07
+STU1017,Dinesh R,Invalid,8080808080,Data Science,Yes,Madurai,2025-02-23
+STU1018,Saranya,saranya22@gmail.com,,Python,Yes,Chennai,2025-02-11
+STU1027,Ramesh M,Invalid,7878787878,Python,Yes,Chennai,2025-03-01
+STU1029,Gopal V,Invalid,9010101010,Python,Yes,Coimbatore,2025-01-12
+STU1030,Thenmozhi,thenmozhi@gmail.com,8121212121,Machine Learning,Yes,,2025-04-13
+STU1032,Swetha L,Invalid,,Data Science,Yes,Chennai,2025-05-26
+STU1035,Karthi P,Invalid,7565656565,Python,Yes,Coimbatore,2025-02-14
+STU1038,Indira K,indirak@gmail.com,,Machine Learning,Yes,Chennai,2025-06-01
+STU1042,Padma V,Invalid,9121212121,Python,Yes,Coimbatore,2025-03-22
+STU1044,Rekha N,rekhan@yahoo.com,,Python,Yes,Chennai,2025-02-05
+STU1045,Selvam K,Invalid,8343434343,Machine Learning,Yes,Salem,2025-02-28
+STU1047,Ganesh P,Invalid,7565656565,Python,Yes,Chennai,2025-06-27
