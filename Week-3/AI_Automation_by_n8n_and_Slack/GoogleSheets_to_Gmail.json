@@ -1,0 +1,137 @@
+{
+  "name": "GoogleSheets_to_Gmail",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        -64
+      ],
+      "id": "fda30897-b204-4b0a-8cb9-22abf04f1bd6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1FD3ki55uPBR0k8nmnC7kE5NFY77XiK971vhxg2UL2Q8",
+          "mode": "list",
+          "cachedResultName": "student_enrollment_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FD3ki55uPBR0k8nmnC7kE5NFY77XiK971vhxg2UL2Q8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 530268192,
+          "mode": "list",
+          "cachedResultName": "Student_info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FD3ki55uPBR0k8nmnC7kE5NFY77XiK971vhxg2UL2Q8/edit#gid=530268192"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        -64
+      ],
+      "id": "6624b679-29e1-492f-b1c6-a9cf6b3a9789",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ixJd9bBZXTq34p1f",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Step 1: Get all rows from Google Sheets\nconst rows = $input.all();\n\n// Step 2: Remove empty records\nconst students = rows\n  .map(item => item.json)\n  .filter(row =>\n    row.Name &&\n    row.Course &&\n    row.Status\n  );\n\n// Step 3: Handle empty Google Sheet\nif (students.length === 0) {\n  return [];\n}\n\n// Step 4: Create email subject\nconst subject = \"Student Course Status Summary\";\n\n// Step 5: Create email body\nlet body = \"Hi,\\n\\n\";\n\nbody += \"Here is the latest student course data:\\n\\n\";\n\n// Step 6: Add student details\nstudents.forEach((student, index) => {\n\n  body += `Student ${index + 1}\\n`;\n\n  body += `Name: ${student.Name}\\n`;\n\n  body += `Course: ${student.Course}\\n`;\n\n  body += `Status: ${student.Status}\\n\\n`;\n\n});\n\n// Step 7: Add closing message\nbody += \"Regards,\\n\";\nbody += \"Your Automation Bot\";\n\n// Step 8: Return formatted email\nreturn [\n  {\n    json: {\n      subject: subject,\n      body: body,\n      total_students: students.length\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        -64
+      ],
+      "id": "2f474e0c-ab53-4b90-8678-58015dee6b61",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "jmjanthoniz@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        144,
+        -64
+      ],
+      "id": "49fe98b1-8092-44fb-99eb-94b79ae6229f",
+      "name": "Send a message",
+      "webhookId": "382386ea-d160-4fe4-bc0e-501f5204f8a3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BHP1XmBouIYe7Dfz",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "37526ea3-5add-463e-9d69-79d8b609cc94",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "308db860774eee9199944ed8cabfd998a538bc51cf16eef7cf6f9f4ce8762cb3"
+  },
+  "nodeGroups": [],
+  "id": "jlKekuEPQIAH7wBC",
+  "tags": []
+}
