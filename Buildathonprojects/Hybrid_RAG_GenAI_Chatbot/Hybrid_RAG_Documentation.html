@@ -1,0 +1,337 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hybrid RAG GenAI Chatbot | Documentation</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#20332d;font:16px/1.7 system-ui,sans-serif}main{max-width:1050px;margin:32px auto;padding:48px 60px;background:white;border:1px solid #dce5df;border-radius:16px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;color:#164b37}h2{margin-top:42px;border-bottom:1px solid #dce5df;padding-bottom:10px;color:#164b37}h3{color:#285b47}a{color:#08734f}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{padding:12px;text-align:left;border:1px solid #dce5df}th{background:#e9f3ed}tr:nth-child(even){background:#f8faf9}pre{background:#142c24;color:#e5f5eb;padding:20px;border-radius:9px;overflow:auto}code{font-family:Consolas,monospace}p code,li code,td code{background:#eef3ef;padding:2px 5px;border-radius:4px}hr{border:0;border-top:1px solid #dce5df}.top{background:#164b37;color:white;padding:14px max(20px,calc((100% - 930px)/2));font-weight:600;white-space:nowrap}footer{text-align:center;color:#53665d;padding:12px 20px 30px}.mermaid{background:#f4faf6;color:#20332d}@media(max-width:700px){main{margin:12px;padding:22px}table{display:block;overflow:auto}}</style></head><body><header class="top">Hybrid RAG / Project documentation</header><main><h1 id="ear_of_rice-hybrid-rag-genai-chatbot">🌾 Hybrid RAG GenAI
+Chatbot</h1>
+<p><strong>Webpage ingestion · Vector search · Keyword search ·
+Knowledge graph · AI-powered Q&amp;A</strong></p>
+<p>A Streamlit application that converts public HTML webpages into
+Markdown, builds retrieval indexes, and answers questions using
+retrieved source evidence.</p>
+<p><a href="#overview">Overview</a> · <a
+href="#architecture">Architecture</a> · <a
+href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a
+href="#limitations">Limitations</a></p>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>The application integrates FAISS, BM25 and Neo4j in a single webpage.
+The default source is the <a
+href="https://agritech.tnau.ac.in/expert_system/paddy/Schemes.html">TNAU
+Paddy Schemes webpage</a>.</p>
+<h3 id="key-features">Key features</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Web scraping</td>
+<td>Extract public HTML using Requests and BeautifulSoup</td>
+</tr>
+<tr class="even">
+<td>Markdown</td>
+<td>Preserve readable headings, links and tables; preview and
+download</td>
+</tr>
+<tr class="odd">
+<td>FAISS</td>
+<td>Semantic retrieval using OpenAI embeddings</td>
+</tr>
+<tr class="even">
+<td>BM25</td>
+<td>Keyword-based retrieval</td>
+</tr>
+<tr class="odd">
+<td>RRF</td>
+<td>Reciprocal rank-based combination of search results</td>
+</tr>
+<tr class="even">
+<td>Self-RAG</td>
+<td>Optional simplified relevance grading</td>
+</tr>
+<tr class="odd">
+<td>Corrective RAG</td>
+<td>Optional evidence sufficiency check and one local retrieval
+retry</td>
+</tr>
+<tr class="even">
+<td>Neo4j</td>
+<td>Project-scoped entity and relationship extraction</td>
+</tr>
+<tr class="odd">
+<td>Chatbot</td>
+<td>Evidence-grounded answers and optional retrieved-source display</td>
+</tr>
+</tbody>
+</table>
+<h2 id="architecture">Architecture</h2>
+<pre class="mermaid"><code>flowchart TD
+    A[Public webpage URL] --&gt; B[HTML extraction and cleaning]
+    B --&gt; C[Markdown file]
+    C --&gt; D[FAISS vector index]
+    C --&gt; E[BM25 keyword index]
+    C --&gt; F[Neo4j knowledge graph]
+    Q[User question] --&gt; D
+    Q --&gt; E
+    Q --&gt; F
+    D --&gt; G[Rank-based retrieval]
+    E --&gt; G
+    G --&gt; H[Optional Self-RAG and CRAG]
+    H --&gt; I[Combined evidence]
+    F --&gt; I
+    I --&gt; J[GPT-4o-mini]
+    J --&gt; K[Answer and sources]</code></pre>
+<h2 id="project-structure">Project structure</h2>
+<pre class="text"><code>project/
+├── app.py             # Streamlit interface and webpage extraction
+├── rag_app.py         # FAISS, BM25, rank fusion and optional grading
+├── graph_app.py       # Neo4j extraction, reload and retrieval
+├── requirements.txt  # Python dependencies
+├── README.md         # Project documentation
+├── .env              # Create locally; never commit credentials
+└── data/             # Generated automatically for Markdown files</code></pre>
+<h2 id="technology-stack">Technology stack</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>User interface</td>
+<td>Streamlit</td>
+</tr>
+<tr class="even">
+<td>HTML processing</td>
+<td>Requests, BeautifulSoup, markdownify</td>
+</tr>
+<tr class="odd">
+<td>Document processing</td>
+<td>LangChain text splitters</td>
+</tr>
+<tr class="even">
+<td>Embeddings</td>
+<td>OpenAI <code>text-embedding-3-small</code></td>
+</tr>
+<tr class="odd">
+<td>Chat and extraction</td>
+<td>OpenAI <code>gpt-4o-mini</code>, temperature 0</td>
+</tr>
+<tr class="even">
+<td>Vector and keyword retrieval</td>
+<td>FAISS, rank-bm25</td>
+</tr>
+<tr class="odd">
+<td>Knowledge graph</td>
+<td>Neo4j Python driver</td>
+</tr>
+<tr class="even">
+<td>Structured outputs</td>
+<td>Pydantic</td>
+</tr>
+<tr class="odd">
+<td>Configuration</td>
+<td>python-dotenv, certifi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="installation">Installation</h2>
+<h3 id="1-prepare-the-environment-windows--vs-code">1. Prepare the
+environment (Windows / VS Code)</h3>
+<p>Back up existing project files and Neo4j graph data before
+proceeding. Open the project folder in VS Code and run:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span></span></code></pre></div>
+<h3 id="2-configure-credentials">2. Configure credentials</h3>
+<p>Create a <code>.env</code> file in the project root. The following
+values are placeholders; use your own credentials.</p>
+<pre class="dotenv"><code>OPENAI_API_KEY=your_openai_api_key
+NEO4J_URI=neo4j+s://your-instance.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=your_neo4j_password
+NEO4J_DATABASE=neo4j
+GRAPH_PROJECT=Hybrid_RAG_GenAI_Chatbot</code></pre>
+<p>Keep the database name <code>neo4j</code> unless another database has
+been created. <code>GRAPH_PROJECT</code> is a logical namespace, not a
+separate database. Do not commit <code>.env</code> to source
+control.</p>
+<h3 id="3-launch-the-application">3. Launch the application</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>streamlit run app<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
+<p>Open the local URL displayed by Streamlit (typically
+<code>http://localhost:8501</code>).</p>
+<h2 id="usage">Usage</h2>
+<h3 id="step-1--scrape-url-and-generate-markdown">Step 1 — Scrape URL
+and generate Markdown</h3>
+<p>Enter a public HTTP/HTTPS webpage URL and select <strong>Scrape &amp;
+Generate Markdown</strong>. The application validates the destination,
+downloads HTML, removes unnecessary elements and converts the main
+content and tables into Markdown.</p>
+<ul>
+<li>Select <strong>Download Markdown</strong> to save a copy.</li>
+<li>Expand <strong>Preview Markdown</strong> to see the first 12,000
+characters.</li>
+<li>Files are saved as
+<code>data/webpage_&lt;12-character URL hash&gt;.md</code>.</li>
+<li>Loading a new document resets the session's indexes, graph readiness
+and chat history.</li>
+</ul>
+<h3 id="step-2--build-or-reload-retrieval-indexes">Step 2 — Build or
+reload retrieval indexes</h3>
+<p>Select <strong>Build FAISS + BM25</strong> to index the full Markdown
+document in memory. Select the number of graph chunks (1–1,000; default
+5), then select <strong>Delete Project Graph &amp; Reload</strong> to
+extract facts and replace the configured project's graph.</p>
+<blockquote>
+<p><strong>Warning:</strong> Graph reload deletes existing nodes tagged
+with the configured project and their attached relationships. Back up
+graph data first.</p>
+</blockquote>
+<h3 id="step-3--query-using-hybrid-rag">Step 3 — Query using Hybrid
+RAG</h3>
+<p>Enable the desired retrieval options and enter a question in the chat
+input.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FAISS</td>
+<td>On</td>
+<td>Semantic search</td>
+</tr>
+<tr class="even">
+<td>BM25</td>
+<td>On</td>
+<td>Keyword search</td>
+</tr>
+<tr class="odd">
+<td>Neo4j</td>
+<td>On</td>
+<td>Graph search when graph is ready</td>
+</tr>
+<tr class="even">
+<td>RRF fusion</td>
+<td>On</td>
+<td>Reciprocal rank scoring with constant 60; off uses constant 0, still
+combining rankings</td>
+</tr>
+<tr class="odd">
+<td>Self-RAG grading</td>
+<td>Off</td>
+<td>Filter chunks by model-graded relevance</td>
+</tr>
+<tr class="even">
+<td>Corrective RAG</td>
+<td>Off</td>
+<td>Check sufficiency and retry locally once if needed</td>
+</tr>
+<tr class="odd">
+<td>Show sources</td>
+<td>On</td>
+<td>Display retrieved chunks and graph records</td>
+</tr>
+</tbody>
+</table>
+<p>Example questions (not verified answers):</p>
+<ul>
+<li>What agricultural schemes are described on the webpage?</li>
+<li>What eligibility criteria are mentioned?</li>
+<li>What benefits or subsidies are listed for farmers?</li>
+</ul>
+<h2 id="retrieval-implementation">Retrieval implementation</h2>
+<ul>
+<li>Both backends split Markdown into 1,000-character chunks with
+200-character overlap.</li>
+<li>FAISS and BM25 return up to four combined chunks by default.</li>
+<li>Neo4j extracts structured entities and relationships, then searches
+using up to ten model-generated keywords and returns up to 25
+records.</li>
+<li>The answer model receives combined evidence truncated to 30,000
+characters and is instructed to answer only from evidence, cite chunk
+IDs when available, and identify unknown information.</li>
+<li>When no evidence is retrieved, the application asks the user to
+build indexes or try another question.</li>
+</ul>
+<h2 id="knowledge-graph-design">Knowledge graph design</h2>
+<pre class="mermaid"><code>flowchart LR
+    A[Entity] --&gt;|MENTIONED_IN| C[Chunk]
+    A --&gt;|RELATED_TO| B[Entity]</code></pre>
+<p>Entities and chunks carry the <code>project</code> property. Chunks
+also carry source and chunk identifiers. Relationships store extracted
+kinds and descriptions.</p>
+<p>Graph extraction is staged before database replacement. Deletion and
+insertion occur in one managed transaction; failed transactions roll
+back. Legacy nodes without a matching project property are not deleted.
+Avoid cross-project relationships and never run an unrestricted graph
+deletion on a shared database.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Issue</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Missing credentials</td>
+<td>Verify <code>.env</code> and restart the app</td>
+</tr>
+<tr class="even">
+<td>Redirect rejected</td>
+<td>Enter the final public HTML URL</td>
+</tr>
+<tr class="odd">
+<td>Unsupported content</td>
+<td>Use an HTML page, not a PDF or login-protected page</td>
+</tr>
+<tr class="even">
+<td>No evidence found</td>
+<td>Build the selected indexes and check retrieval toggles</td>
+</tr>
+<tr class="odd">
+<td>Neo4j connection failure</td>
+<td>Verify URI, username, password and database</td>
+</tr>
+<tr class="even">
+<td>Incomplete graph coverage</td>
+<td>Increase the graph chunk count and reload, considering API cost</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>One public HTML webpage at a time; redirects, non-HTML content,
+private network destinations and pages over 2 MB are rejected.
+JavaScript-rendered content is not supported by the scraper.</li>
+<li>The URL fetcher is intended for local learning, not hardened public
+deployment; DNS re-resolution risk remains.</li>
+<li>FAISS and BM25 are session-memory indexes; Neo4j persists in the
+database.</li>
+<li>Graph searches are project-scoped, but the entity and relationship
+match is not strictly filtered by source ID; concurrent sessions sharing
+a project may interfere with each other.</li>
+<li>Self-RAG and CRAG are simplified implementations, not full research
+implementations.</li>
+<li>OpenAI API calls may incur charges. Extracted facts and generated
+answers can contain errors. Verify historical scheme amounts and
+eligibility against current official sources.</li>
+<li>Dependency versions are not pinned in the supplied requirements
+file.</li>
+</ul>
+<hr />
+<p><em>Documentation based on the supplied <code>app.py</code>,
+<code>rag_app.py</code>, <code>graph_app.py</code>,
+<code>requirements.txt</code> and original README. Runtime execution and
+external service connectivity have not been verified.</em></p>
+</main><footer>Hybrid RAG GenAI Chatbot · Project documentation</footer><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"; mermaid.initialize({startOnLoad:false,securityLevel:"strict"}); for(const code of document.querySelectorAll("pre code.mermaid, pre.mermaid code")){const div=document.createElement("div");div.className="mermaid";div.textContent=code.textContent;code.parentElement.replaceWith(div);} await mermaid.run({querySelector:".mermaid"});</script></body></html>
